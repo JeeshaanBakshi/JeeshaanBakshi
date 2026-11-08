@@ -14,7 +14,7 @@
 
 I build software, run experiments with machine learning, and want to understand the math underneath — why things work, where they break, and how to make them better.
 
-- 🎯 **Looking for a Summer 2027 co-op** in software engineering, ML/AI engineering, data science, or quant development
+- 🎯 **Looking for a Summer 2027 co-op** in software engineering, ML/AI engineering, data science.
 - 🔨 **Currently building** [CourseMate](https://jeeshaanbakshi.vercel.app/projects/coursemate), a study-group finder for Waterloo students
 - 📚 **Studying** CS 135 · MATH 135 · MATH 137 at Waterloo
 
