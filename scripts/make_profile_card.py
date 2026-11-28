@@ -47,7 +47,7 @@ for r in range(ROWS):
     lines.append(s.rstrip())
 
 # ---------- info block (right side) ----------
-W_CHARS = 62
+W_CHARS = 54
 def row(key, value):
     """key/value line with dotted leader, as tspans: (plain_len, markup)."""
     plain = f". {key}: {value}"
@@ -66,15 +66,15 @@ INFO = [
     ("row", ("Class", "2030")),
     ("row", ("Location", "Waterloo, ON, Canada")),
     ("row", ("Looking", "Summer 2027 internship")),
-    ("row", ("Prev", "Data Science Intern, Savvy Data Cloud (2025)")),
+    ("row", ("Prev", "Data Science Intern, Savvy Data Cloud")),
     ("gap", None),
-    ("row", ("Languages.Programming", "Python, JavaScript, TypeScript, C++")),
-    ("row", ("Languages.Computer", "SQL, Racket, HTML, CSS")),
+    ("row", ("Languages", "Python, JS, TypeScript, C++, SQL")),
+    ("row", ("Frameworks", "React, Next.js, Tailwind, Supabase")),
     ("row", ("Focus", "backend, full-stack, ML/AI, data")),
     ("gap", None),
     ("row", ("Building", "AI eval tool, MOSAIC (Stellar)")),
-    ("row", ("Shipped", "MOSAIC: Soroban contract, 34 tests")),
-    ("row", ("Retrieval", "RAG pipeline, MiniLM embeddings")),
+    ("row", ("Shipped", "MOSAIC, Soroban contract, 34 tests")),
+    ("row", ("Retrieval", "RAG pipeline, MiniLM")),
     ("gap", None),
     ("head", "- Contact"),
     ("row", ("Portfolio", "jeeshaanbakshi.vercel.app")),
