@@ -1,7 +1,7 @@
 """Cropped, background-removed photo -> crisp monochrome ASCII portrait SVG that types itself in."""
 import os, cv2, numpy as np
 img = cv2.imread("scripts/source3-full.png"); mask = np.load("scripts/source3-mask.npy")
-X0, X1, Y0, Y1 = 146, 288, 28, 252            # head only: cap to chin
+X0, X1, Y0, Y1 = 150, 285, 28, 250            # head only: cap to chin
 img, mask = img[Y0:Y1, X0:X1], mask[Y0:Y1, X0:X1]
 mask = (mask > 0).astype(np.uint8)
 cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -12,22 +12,24 @@ mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k), cv2.MORPH_OP
 mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 3) > 0.5).astype(np.uint8)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 gray = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(4, 4)).apply(cv2.GaussianBlur(gray, (0, 0), 0.9))
-CW, RH, FS = 10.4, 18, 17
-COLS = int(os.environ.get("COLS", 40))
+CW, RH, FS = 12.2, 21, 20
+COLS = int(os.environ.get("COLS", 34))
 ROWS = int(COLS * gray.shape[0] / gray.shape[1] * CW / RH)
 g = cv2.resize(gray, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
 m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 120
-ed = cv2.resize(cv2.Canny(gray, 40, 110), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 22
-lo, hi = np.percentile(g[m], [2, 98]); g = 1 - np.clip((g - lo) / (hi - lo), 0, 1)   # dark features -> dense
-GAMMA = float(os.environ.get("GAMMA", 1.0))
-RAMP = " .:-=+*#%@"
+# line-art look: only strong edges + the darkest features get symbols, everything else stays empty
+e = cv2.Canny(cv2.GaussianBlur(gray, (0, 0), 1.6), 22, 60)
+ed = cv2.resize(e, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
+lo, hi = np.percentile(g[m], [2, 98]); dk = 1 - np.clip((g - lo) / (hi - lo), 0, 1)
+EDGE_T = float(os.environ.get("EDGE_T", 0.08)); DARK_T = float(os.environ.get("DARK_T", 0.58))
 lines = []
 for r in range(ROWS):
     s = ""
     for c in range(COLS):
         if not m[r, c]: s += " "; continue
-        v = max(g[r, c] ** GAMMA, 0.12) + (0.25 if ed[r, c] else 0)
-        s += RAMP[min(int(v * len(RAMP)), len(RAMP) - 1)]
+        if dk[r, c] > DARK_T: s += "@" if dk[r, c] > 0.9 else "#"
+        elif ed[r, c] > EDGE_T: s += "+" if ed[r, c] > 0.35 else ":"
+        else: s += " "
     lines.append(s)
 W, H = int(COLS * CW) + 24, int(ROWS * RH) + 24
 static = os.environ.get("STATIC")
