@@ -1,7 +1,7 @@
 """Cropped, background-removed photo -> crisp monochrome ASCII portrait SVG that types itself in."""
 import os, cv2, numpy as np
-img = cv2.imread("scripts/source3-full.png"); mask = np.load("scripts/source3-mask.npy")
-X0, X1, Y0, Y1 = 150, 285, 28, 250            # head only: cap to chin
+img = cv2.imread("scripts/source4-full.png"); mask = np.load("scripts/source4-mask.npy")
+X0, X1, Y0, Y1 = 52, 472, 24, 640            # cap, face, chin
 img, mask = img[Y0:Y1, X0:X1], mask[Y0:Y1, X0:X1]
 mask = (mask > 0).astype(np.uint8)
 cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -21,13 +21,14 @@ m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTE
 e = cv2.Canny(cv2.GaussianBlur(gray, (0, 0), 1.6), 22, 60)
 ed = cv2.resize(e, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
 lo, hi = np.percentile(g[m], [2, 98]); dk = 1 - np.clip((g - lo) / (hi - lo), 0, 1)
-EDGE_T = float(os.environ.get("EDGE_T", 0.08)); DARK_T = float(os.environ.get("DARK_T", 0.58))
+EDGE_T = float(os.environ.get("EDGE_T", 0.1)); DARK_T = float(os.environ.get("DARK_T", 0.6))
 lines = []
 for r in range(ROWS):
     s = ""
     for c in range(COLS):
         if not m[r, c]: s += " "; continue
-        if dk[r, c] > DARK_T: s += "@" if dk[r, c] > 0.9 else "#"
+        if dk[r, c] > 0.9: s += "+" if ed[r, c] < 0.2 else "#"   # flat black cap stays light
+        elif dk[r, c] > DARK_T: s += "@" if dk[r, c] > 0.8 else "#"
         elif ed[r, c] > EDGE_T: s += "+" if ed[r, c] > 0.35 else ":"
         else: s += " "
     lines.append(s)
