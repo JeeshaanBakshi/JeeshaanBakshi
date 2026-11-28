@@ -1,4 +1,16 @@
-# Jeeshaan Bakshi
+<div align="center">
+
+<h3><code>jeeshaan@github ~ $ ./contributions.sh</code></h3>
+<img src="./contrib-heatmap.svg" width="860" alt="Contribution graph" />
+
+<br><br>
+
+<h3><code>jeeshaan@github ~ $ whoami</code></h3>
+<img src="./info-card.svg" width="520" alt="About me" />
+
+</div>
+
+## Jeeshaan Bakshi
 
 First-year Computer Science co-op student at the University of Waterloo. I like building things end to end and figuring out why they work, which is why I keep ending up in machine learning and backend work.
 
