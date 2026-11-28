@@ -1,7 +1,7 @@
 """Cropped, background-removed photo -> crisp monochrome ASCII portrait SVG that types itself in."""
 import os, cv2, numpy as np
 img = cv2.imread("scripts/source-crop.png"); mask = np.load("scripts/source-mask.npy")
-X0, X1, Y0, Y1 = 140, 350, 116, 385            # cap, face, neck, a bit of hoodie
+X0, X1, Y0, Y1 = 150, 345, 108, 372            # cap, face, neck, a bit of hoodie
 img, mask = img[Y0:Y1, X0:X1], mask[Y0:Y1, X0:X1]
 mask = (mask > 0).astype(np.uint8)
 cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -11,22 +11,23 @@ k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
 mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k), cv2.MORPH_OPEN, k)            # smooth ragged edges
 mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 6) > 0.5).astype(np.uint8)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-gray = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(3, 3)).apply(cv2.GaussianBlur(gray, (0, 0), 1.2))
-CW, RH, FS = 10.8, 19, 17.5
-COLS = 40
+gray = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(4, 4)).apply(cv2.GaussianBlur(gray, (0, 0), 0.9))
+CW, RH, FS = 10.4, 18, 17
+COLS = int(os.environ.get("COLS", 44))
 ROWS = int(COLS * gray.shape[0] / gray.shape[1] * CW / RH)
 g = cv2.resize(gray, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
 m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 120
-ed = cv2.resize(cv2.Canny(gray, 50, 130), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 30
-lo, hi = np.percentile(g[m], [3, 97]); g = 1 - np.clip((g - lo) / (hi - lo), 0, 1) ** 1.25
-RAMP = " .-+#@"   # sparse -> dense
+ed = cv2.resize(cv2.Canny(gray, 40, 110), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 22
+lo, hi = np.percentile(g[m], [2, 98]); g = 1 - np.clip((g - lo) / (hi - lo), 0, 1)   # dark features -> dense
+GAMMA = float(os.environ.get("GAMMA", 1.3))
+RAMP = " .:-=+*#%@"
 lines = []
 for r in range(ROWS):
     s = ""
     for c in range(COLS):
         if not m[r, c]: s += " "; continue
-        v = max(g[r, c], 0.06) + (0.22 if ed[r, c] else 0)
-        s += RAMP[1 + int(min(v, 0.999) * (len(RAMP) - 1))]
+        v = max(g[r, c] ** GAMMA, 0.12) + (0.25 if ed[r, c] else 0)
+        s += RAMP[min(int(v * len(RAMP)), len(RAMP) - 1)]
     lines.append(s)
 W, H = int(COLS * CW) + 24, int(ROWS * RH) + 24
 static = os.environ.get("STATIC")
@@ -37,14 +38,14 @@ for i, s in enumerate(lines):
     lead = len(s) - len(s.lstrip())
     x = round(12 + lead * CW, 1); y = round(12 + (i + 1) * RH - 1.2, 1)
     esc = t.replace("&", "&amp;").replace("<", "&lt;")
-    d = round(0.2 + i * 0.04, 3)
+    d = round(0.1 + i * 0.05, 3)
     nchar = len(t)
     if static:
         body.append(f'<text class="r" x="{x}" y="{y}" textLength="{round(nchar*CW,1)}" lengthAdjust="spacing">{esc}</text>')
     else:
         vals = ";".join(str(round(j * CW, 1)) for j in range(nchar + 1)) + ";900"
         kts = ";".join(str(round(j / (nchar + 1), 4)) for j in range(nchar + 2))
-        body.append(f'<clipPath id="c{i}"><rect x="{x}" y="{round(y - RH, 1)}" height="{round(RH + 4, 1)}" width="0"><animate attributeName="width" calcMode="discrete" values="{vals}" keyTimes="{kts}" begin="{d}s" dur="0.5s" fill="freeze"/></rect></clipPath>'
+        body.append(f'<clipPath id="c{i}"><rect x="{x}" y="{round(y - RH, 1)}" height="{round(RH + 4, 1)}" width="0"><animate attributeName="width" calcMode="discrete" values="{vals}" keyTimes="{kts}" begin="{d}s" dur="0.45s" fill="freeze"/></rect></clipPath>'
                     f'<text class="r" clip-path="url(#c{i})" x="{x}" y="{y}" textLength="{round(nchar*CW,1)}" lengthAdjust="spacing">{esc}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
