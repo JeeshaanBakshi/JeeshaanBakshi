@@ -1,42 +1,47 @@
-"""Turn the cropped, background-removed photo into a self-typing monochrome ASCII SVG."""
-import cv2, numpy as np
+"""Cropped, background-removed photo -> crisp monochrome ASCII portrait SVG that types itself in."""
+import os, cv2, numpy as np
 img = cv2.imread("scripts/source-crop.png"); mask = np.load("scripts/source-mask.npy")
-X0, X1, Y0, Y1 = 135, 355, 130, 400   # head + shoulders
-img = img[Y0:Y1, X0:X1]; mask = mask[Y0:Y1, X0:X1]
+X0, X1, Y0, Y1 = 140, 350, 100, 385            # cap, face, neck, a bit of hoodie
+img, mask = img[Y0:Y1, X0:X1], mask[Y0:Y1, X0:X1]
+mask = cv2.erode(mask, np.ones((3, 3), np.uint8))   # trim the halo
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-gray = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8)).apply(gray)
-COLS = 90
-ROWS = int(COLS * gray.shape[0] / gray.shape[1] * 0.55)
+gray = cv2.GaussianBlur(gray, (0, 0), 1.0)
+CW, RH, FS = 3.5, 6.4, 6
+COLS = 112
+ROWS = int(COLS * gray.shape[0] / gray.shape[1] * CW / RH)
 g = cv2.resize(gray, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
-m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 110
-lo, hi = np.percentile(g[m], [4, 96]); g = np.clip((g - lo) / (hi - lo), 0, 1)
-edges = cv2.resize(cv2.Canny(gray, 60, 140), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 40
-RAMP = " .:-=+*cs#%@"   # sparse -> dense; bright areas get dense glyphs on the dark card
-FS, CW, RH = 7.2, 4.3, 7.8
-rows = []
+m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 120
+ed = cv2.resize(cv2.Canny(gray, 50, 130), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 30
+lo, hi = np.percentile(g[m], [3, 97]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** 0.85
+RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"   # sparse -> dense
+lines = []
 for r in range(ROWS):
-    line = ""
+    s = ""
     for c in range(COLS):
-        if not m[r, c]:
-            line += " "; continue
-        v = min(1.0, g[r, c] ** 1.1 + (0.12 if edges[r, c] else 0))
-        line += RAMP[1 + int(v * (len(RAMP) - 2))]
-    rows.append(line.rstrip())
-W, H = int(COLS * CW) + 20, ROWS * RH + 20
-parts = []
-for i, line in enumerate(rows):
-    if not line.strip(): continue
-    d = round(i * 0.06, 2)
-    lead = len(line) - len(line.lstrip()); x0 = round(10 + lead * CW, 1)
-    esc = line.strip().replace("&", "&amp;").replace("<", "&lt;")
-    parts.append(
-        f'<clipPath id="r{i}"><rect x="{x0}" y="{10 + i*RH}" height="{RH+1}" width="0">'
-        f'<animate attributeName="width" from="0" to="{COLS*CW}" begin="{d}s" dur="0.9s" fill="freeze"/></rect></clipPath>'
-        f'<text x="{x0}" y="{10 + (i+1)*RH - 2}" clip-path="url(#r{i})" >{esc}</text>')
+        if not m[r, c]: s += " "; continue
+        v = max(g[r, c], 0.06) + (0.10 if ed[r, c] else 0)
+        s += RAMP[1 + int(min(v, 0.999) * (len(RAMP) - 1))]
+    lines.append(s)
+W, H = int(COLS * CW) + 24, int(ROWS * RH) + 24
+static = os.environ.get("STATIC")
+body = []
+for i, s in enumerate(lines):
+    t = s.strip()
+    if not t: continue
+    lead = len(s) - len(s.lstrip())
+    x = round(12 + lead * CW, 1); y = round(12 + (i + 1) * RH - 1.2, 1)
+    esc = t.replace("&", "&amp;").replace("<", "&lt;")
+    d = round(0.2 + i * 0.04, 3)
+    cls = "r" + ("" if static else " a")
+    body.append(f'<text class="{cls}" style="animation-delay:{d}s" x="{x}" y="{y}" textLength="{round(len(t)*CW,1)}" lengthAdjust="spacing">{esc}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-<style>text{{font:{FS}px ui-monospace,Menlo,Consolas,monospace;fill:#39d353;white-space:pre}}</style>
-<rect width="{W}" height="{H}" rx="10" fill="#0d1117" stroke="#30363d"/>
-{"".join(parts)}
+<style>
+.r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00e5a8;white-space:pre}}
+.a{{animation:type .6s steps(28,end) both}}
+@keyframes type{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
+</style>
+<rect width="{W}" height="{H}" rx="10" fill="#0a0e14" stroke="#1f2a37"/>
+{"".join(body)}
 </svg>'''
 open("portrait-ascii.svg", "w").write(svg)
-print(W, H)
+print(W, H, COLS, ROWS)
