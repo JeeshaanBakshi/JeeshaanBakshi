@@ -38,13 +38,17 @@ for i, s in enumerate(lines):
     x = round(12 + lead * CW, 1); y = round(12 + (i + 1) * RH - 1.2, 1)
     esc = t.replace("&", "&amp;").replace("<", "&lt;")
     d = round(0.2 + i * 0.04, 3)
-    cls = "r" + ("" if static else " a") + (" h" if min(round(len(t)), 1) and False else "")
-    body.append(f'<text class="{cls}" style="animation-delay:{d}s" x="{x}" y="{y}" textLength="{round(len(t)*CW,1)}" lengthAdjust="spacing">{esc}</text>')
+    nchar = len(t)
+    if static:
+        body.append(f'<text class="r" x="{x}" y="{y}" textLength="{round(nchar*CW,1)}" lengthAdjust="spacing">{esc}</text>')
+    else:
+        vals = ";".join(str(round(j * CW, 1)) for j in range(nchar + 1)) + ";900"
+        kts = ";".join(str(round(j / (nchar + 1), 4)) for j in range(nchar + 2))
+        body.append(f'<clipPath id="c{i}"><rect x="{x}" y="{round(y - RH, 1)}" height="{round(RH + 4, 1)}" width="0"><animate attributeName="width" calcMode="discrete" values="{vals}" keyTimes="{kts}" begin="{d}s" dur="0.5s" fill="freeze"/></rect></clipPath>'
+                    f'<text class="r" clip-path="url(#c{i})" x="{x}" y="{y}" textLength="{round(nchar*CW,1)}" lengthAdjust="spacing">{esc}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
 .r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00a97f;white-space:pre}}
-.a{{animation:type .6s steps(28,end) both}}
-@keyframes type{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
 </style>
 <rect width="{W}" height="{H}" rx="10" fill="#0a0e14" stroke="#1f2a37"/>
 {"".join(body)}
