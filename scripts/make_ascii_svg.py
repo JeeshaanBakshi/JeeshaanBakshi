@@ -12,13 +12,13 @@ mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k), cv2.MORPH_OP
 mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 6) > 0.5).astype(np.uint8)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 gray = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(3, 3)).apply(cv2.GaussianBlur(gray, (0, 0), 1.2))
-CW, RH, FS = 9.3, 16, 15
-COLS = 44
+CW, RH, FS = 10.8, 19, 17.5
+COLS = 40
 ROWS = int(COLS * gray.shape[0] / gray.shape[1] * CW / RH)
 g = cv2.resize(gray, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
 m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 120
 ed = cv2.resize(cv2.Canny(gray, 50, 130), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 30
-lo, hi = np.percentile(g[m], [3, 97]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** 1.25
+lo, hi = np.percentile(g[m], [3, 97]); g = 1 - np.clip((g - lo) / (hi - lo), 0, 1) ** 1.25
 RAMP = " .-+#@"   # sparse -> dense
 lines = []
 for r in range(ROWS):
