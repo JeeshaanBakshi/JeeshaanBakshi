@@ -1,5 +1,17 @@
 """Neofetch-style info card -> info-card.svg."""
-ROWS = [('jeeshaan', '@github', 'title'), ('----------------------------------', '', 'rule'), ('Role', 'CS Co-op, University of Waterloo', ''), ('Class', '2030', ''), ('Looking', 'Summer 2027 internship', ''), ('', '', 'gap'), ('Languages', '', 'sec'), ('Python', 'data, ML, backend', ''), ('TypeScript', 'Next.js, React, Supabase', ''), ('Rust', 'Soroban smart contracts', ''), ('C++', 'Arduino, embedded', ''), ('SQL', 'PostgreSQL, row-level security', ''), ('', '', 'gap'), ('Building', '', 'sec'), ('MOSAIC', 'credit proof for small shops', ''), ('AI eval tool', 'catch LLM regressions', ''), ('CourseMate', 'study-group finder', ''), ('', '', 'gap'), ('Links', '', 'sec'), ('Web', 'jeeshaanbakshi.vercel.app', ''), ('LinkedIn', 'jeeshaan-bakshi', '')]
+ROWS = [
+ ("jeeshaan", "@github", "title"),
+ ("-" * 34, "", "rule"),
+ ("Role", "CS Co-op, University of Waterloo", ""),
+ ("Class", "2030", ""),
+ ("Looking", "Summer 2027 internship", ""),
+ ("Prev", "Data Science Intern, Savvy Data Cloud", ""),
+ ("", "", "gap"),
+ ("Building", "", "sec"),
+ ("MOSAIC", "credit proof for small shops", ""),
+ ("AI eval tool", "catch LLM regressions", ""),
+ ("CourseMate", "study-group finder", ""),
+]
 W, LH = 490, 22
 H = 62 + len(ROWS) * LH + 6
 out = []
