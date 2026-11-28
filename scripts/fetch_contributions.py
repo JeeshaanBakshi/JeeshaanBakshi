@@ -1,5 +1,5 @@
 """Scrape the public contribution calendar (no token needed) into data/contributions.json."""
-import json, re, sys, datetime, requests
+import json, os, re, sys, datetime, requests
 
 USER = "JeeshaanBakshi"
 html = requests.get(f"https://github.com/users/{USER}/contributions", timeout=30).text
@@ -27,6 +27,7 @@ best = run = 0
 for x in past:
     run = run + 1 if x["count"] > 0 else 0
     best = max(best, run)
+os.makedirs("data", exist_ok=True)
 json.dump({"days": days, "total": sum(x["count"] for x in days),
            "current_streak": cur, "longest_streak": best}, open("data/contributions.json", "w"))
 print("days:", len(days), "total:", sum(x["count"] for x in days))
