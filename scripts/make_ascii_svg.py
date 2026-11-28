@@ -1,25 +1,25 @@
 """Cropped, background-removed photo -> crisp monochrome ASCII portrait SVG that types itself in."""
 import os, cv2, numpy as np
-img = cv2.imread("scripts/source-crop.png"); mask = np.load("scripts/source-mask.npy")
-X0, X1, Y0, Y1 = 150, 345, 108, 372            # cap, face, neck, a bit of hoodie
+img = cv2.imread("scripts/source3-full.png"); mask = np.load("scripts/source3-mask.npy")
+X0, X1, Y0, Y1 = 146, 288, 28, 252            # head only: cap to chin
 img, mask = img[Y0:Y1, X0:X1], mask[Y0:Y1, X0:X1]
 mask = (mask > 0).astype(np.uint8)
 cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 orig = mask.copy(); mask = np.zeros_like(mask); cv2.drawContours(mask, [max(cnts, key=cv2.contourArea)], -1, 1, -1)   # largest blob, holes filled
 img[(mask == 1) & (orig == 0)] = (30, 30, 32)   # paint holes (cap logo cut-out) cap-dark
-k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
+k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
 mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k), cv2.MORPH_OPEN, k)            # smooth ragged edges
-mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 6) > 0.5).astype(np.uint8)
+mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 3) > 0.5).astype(np.uint8)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-gray = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(4, 4)).apply(cv2.GaussianBlur(gray, (0, 0), 0.9))
+gray = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(4, 4)).apply(cv2.GaussianBlur(gray, (0, 0), 0.9))
 CW, RH, FS = 10.4, 18, 17
-COLS = int(os.environ.get("COLS", 44))
+COLS = int(os.environ.get("COLS", 40))
 ROWS = int(COLS * gray.shape[0] / gray.shape[1] * CW / RH)
 g = cv2.resize(gray, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
 m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 120
 ed = cv2.resize(cv2.Canny(gray, 40, 110), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 22
 lo, hi = np.percentile(g[m], [2, 98]); g = 1 - np.clip((g - lo) / (hi - lo), 0, 1)   # dark features -> dense
-GAMMA = float(os.environ.get("GAMMA", 1.3))
+GAMMA = float(os.environ.get("GAMMA", 1.0))
 RAMP = " .:-=+*#%@"
 lines = []
 for r in range(ROWS):
