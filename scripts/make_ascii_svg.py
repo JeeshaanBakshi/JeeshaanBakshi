@@ -2,7 +2,7 @@
 import os
 lines = [l.rstrip("\n") for l in open("scripts/portrait.txt")]   # hand-picked ASCII art, used as-is
 
-CW, RH, FS = 6.0, 11.5, 10.2
+CW, RH, FS = float(os.environ.get("CW", 7.4)), float(os.environ.get("RH", 13)), float(os.environ.get("FS", 12.4))
 COLS = max(len(s) for s in lines)
 ROWS = len(lines)
 W, H = int(COLS * CW) + 24, int(ROWS * RH) + 24
