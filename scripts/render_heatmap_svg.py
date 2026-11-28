@@ -2,7 +2,7 @@
 import json, os, datetime
 empty = {"days": [], "total": 0, "current_streak": 0, "longest_streak": 0}
 data = json.load(open("data/contributions.json")) if os.path.exists("data/contributions.json") else empty
-PAL = ["#161b22", "#0b4f3f", "#0a7a5f", "#00b383", "#00e5a8"]
+PAL = ["#161b22", "#0b4f3f", "#0a7a5f", "#00b383", "#00b98a"]
 C, G, L, T = 12, 3, 40, 52
 days = data["days"]
 first = datetime.date.fromisoformat(days[0]["date"]) if days else datetime.date.today()

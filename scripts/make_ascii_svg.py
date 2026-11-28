@@ -1,9 +1,15 @@
 """Cropped, background-removed photo -> crisp monochrome ASCII portrait SVG that types itself in."""
 import os, cv2, numpy as np
 img = cv2.imread("scripts/source-crop.png"); mask = np.load("scripts/source-mask.npy")
-X0, X1, Y0, Y1 = 140, 350, 100, 385            # cap, face, neck, a bit of hoodie
+X0, X1, Y0, Y1 = 140, 350, 116, 385            # cap, face, neck, a bit of hoodie
 img, mask = img[Y0:Y1, X0:X1], mask[Y0:Y1, X0:X1]
-mask = cv2.erode(mask, np.ones((3, 3), np.uint8))   # trim the halo
+mask = (mask > 0).astype(np.uint8)
+cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+orig = mask.copy(); mask = np.zeros_like(mask); cv2.drawContours(mask, [max(cnts, key=cv2.contourArea)], -1, 1, -1)   # largest blob, holes filled
+img[(mask == 1) & (orig == 0)] = (30, 30, 32)   # paint holes (cap logo cut-out) cap-dark
+k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
+mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k), cv2.MORPH_OPEN, k)            # smooth ragged edges
+mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 6) > 0.5).astype(np.uint8)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 gray = cv2.GaussianBlur(gray, (0, 0), 1.0)
 CW, RH, FS = 3.5, 6.4, 6
@@ -36,7 +42,7 @@ for i, s in enumerate(lines):
     body.append(f'<text class="{cls}" style="animation-delay:{d}s" x="{x}" y="{y}" textLength="{round(len(t)*CW,1)}" lengthAdjust="spacing">{esc}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
-.r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00e5a8;white-space:pre}}
+.r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00b98a;white-space:pre}}
 .a{{animation:type .6s steps(28,end) both}}
 @keyframes type{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
 </style>

@@ -11,7 +11,7 @@ for i, (k, v, kind) in enumerate(ROWS):
     else: body = f'<tspan class="k">{k}</tspan><tspan class="d"> : </tspan><tspan class="v">{v}</tspan>'
     out.append(f'<text class="l" style="animation-delay:{d}s" x="22" y="{y}">{body}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-<style>text{{font:13px ui-monospace,Menlo,Consolas,monospace;white-space:pre}}.k{{fill:#58a6ff}}.v{{fill:#c9d1d9}}.d{{fill:#8b949e}}.u{{fill:#00e5a8;font-weight:bold;font-size:15px}}.s{{fill:#f0f6fc;font-weight:bold}}
+<style>text{{font:13px ui-monospace,Menlo,Consolas,monospace;white-space:pre}}.k{{fill:#58a6ff}}.v{{fill:#c9d1d9}}.d{{fill:#8b949e}}.u{{fill:#00b98a;font-weight:bold;font-size:15px}}.s{{fill:#f0f6fc;font-weight:bold}}
 .l{{opacity:0;animation:f .5s ease-out forwards}}@keyframes f{{from{{opacity:0;transform:translateX(-8px)}}to{{opacity:1;transform:none}}}}</style>
 <rect width="{W}" height="{H}" rx="10" fill="#0d1117" stroke="#30363d"/>
 <rect width="{W}" height="30" rx="10" fill="#161b22"/><rect y="20" width="{W}" height="10" fill="#161b22"/>
