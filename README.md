@@ -15,7 +15,7 @@
 I build software, run experiments with machine learning, and want to understand the math underneath — why things work, where they break, and how to make them better.
 
 - 🎯 **Looking for a Summer 2027 co-op** in software engineering, ML/AI engineering, data science.
-- 🔨 **Currently building** [CourseMate](https://jeeshaanbakshi.vercel.app/projects/coursemate), a study-group finder for Waterloo students
+- 🔨 **Currently building** an AI eval tool that catches regressions in LLM apps, plus [CourseMate](https://jeeshaanbakshi.vercel.app/projects/coursemate), a study-group finder for Waterloo students
 - 📚 **Studying** CS 135 · MATH 135 · MATH 137 at Waterloo
 
 ---
@@ -24,6 +24,7 @@ I build software, run experiments with machine learning, and want to understand 
 
 | Project | What it does | Stack |
 |---|---|---|
+| [**MOSAIC**](https://github.com/JeeshaanBakshi/MOSAIC) | Lets suppliers and payment apps vouch for small shops so lenders can verify the proof on Stellar and give them loans. Soroban contract with 34 tests, staking, disputes. [Live app](https://mosiac-eight.vercel.app) | Rust, Soroban, Next.js, TypeScript |
 | [**RAG Retrieval**](https://github.com/JeeshaanBakshi/rag-retrieval) *(retrieval stage)* | The retrieval half of a RAG pipeline: overlapping chunks → 384-dim all-MiniLM-L6-v2 embeddings → cosine similarity → top-k passages. The LLM generation step is next. [Case study](https://jeeshaanbakshi.vercel.app/projects/rag-semantic-search) | Python, SentenceTransformers |
 | [**Portfolio with Semantic Search**](https://jeeshaanbakshi.vercel.app/) | Embeds 40+ passages at build time, maps them in 2D with PCA, and runs search fully in the browser with transformers.js. [Case study](https://jeeshaanbakshi.vercel.app/projects/portfolio) | Next.js, React, Tailwind, transformers.js |
 | **CourseMate** *(in progress)* | Study-group finder for Waterloo students; authorization enforced in the database with PostgreSQL row-level security. [Case study](https://jeeshaanbakshi.vercel.app/projects/coursemate) | Next.js, Supabase, PostgreSQL |
@@ -40,6 +41,8 @@ Cleaned a 1,215-record automotive dataset with pandas, filled missing attributes
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++">
   <img src="https://img.shields.io/badge/SQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL">
   <img src="https://img.shields.io/badge/Racket-9F1D20?style=flat-square&logo=racket&logoColor=white" alt="Racket">
