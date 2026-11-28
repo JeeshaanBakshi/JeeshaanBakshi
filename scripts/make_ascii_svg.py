@@ -1,12 +1,8 @@
-"""Portrait SVG: photo -> sparse mixed-glyph ASCII (feature-based shading), mint green, typed in fast.
-
-Glyph grid comes from make_profile_card.py (shared pipeline). Run from the repo root.
-"""
+"""Portrait SVG: scripts/portrait.txt -> mint-green ASCII portrait that types itself in. Run from the repo root."""
 import os
-os.environ.setdefault("COLS", "38")
-from scripts.make_profile_card import lines   # noqa: E402  (module-level code builds the grid)
+lines = [l.rstrip("\n") for l in open("scripts/portrait.txt")]   # hand-picked ASCII art, used as-is
 
-CW, RH, FS = 10.4, 19, 17
+CW, RH, FS = 6.0, 11.5, 10.2
 COLS = max(len(s) for s in lines)
 ROWS = len(lines)
 W, H = int(COLS * CW) + 24, int(ROWS * RH) + 24
@@ -20,15 +16,15 @@ for i, s in enumerate(lines):
     x = round(12 + lead * CW, 1); y = round(12 + (i + 1) * RH - 1.2, 1)
     esc = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     if static:
-        body.append(f'<text class="r" x="{x}" y="{y}">{esc}</text>')
+        body.append(f'<text xml:space="preserve" class="r" x="{x}" y="{y}" textLength="{round(len(t)*CW,1)}" lengthAdjust="spacing">{esc}</text>')
         continue
-    d = round(0.1 + i * 0.05, 3)
+    d = round(0.1 + i * 0.04, 3)
     n = len(t)
     vals = ";".join(str(round(j * CW, 1)) for j in range(n + 1)) + ";900"
     kts = ";".join(str(round(j / (n + 1), 4)) for j in range(n + 2))
     body.append(f'<clipPath id="c{i}"><rect x="{x}" y="{round(y - RH, 1)}" height="{round(RH + 4, 1)}" width="0">'
                 f'<animate attributeName="width" calcMode="discrete" values="{vals}" keyTimes="{kts}" begin="{d}s" dur="0.45s" fill="freeze"/></rect></clipPath>'
-                f'<text class="r" clip-path="url(#c{i})" x="{x}" y="{y}">{esc}</text>')
+                f'<text xml:space="preserve" class="r" clip-path="url(#c{i})" x="{x}" y="{y}" textLength="{round(len(t)*CW,1)}" lengthAdjust="spacing">{esc}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
 .r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00a97f;white-space:pre}}
