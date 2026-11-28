@@ -1,17 +1,20 @@
 <div align="center">
 
-<a href="https://github.com/JeeshaanBakshi">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./dark_mode.svg">
-    <img alt="Jeeshaan Bakshi's GitHub profile card" src="./light_mode.svg" width="900">
-  </picture>
-</a>
+<h3><code>jeeshaan@github ~ $ whoami</code></h3>
+
+<table>
+  <tr>
+    <td valign="top"><img src="./portrait-ascii.svg" width="433" alt="ASCII portrait" /></td>
+    <td valign="top">
+      <img src="./info-card.svg" width="490" alt="About me" />
+      <pre align="left"><b>Links</b>
+<a href="https://jeeshaanbakshi.vercel.app/">Portfolio</a>   <a href="https://www.linkedin.com/in/jeeshaan-bakshi-01a8a2229/">LinkedIn</a>   <a href="https://jeeshaanbakshi.vercel.app/resume/jeeshaan-bakshi-resume.pdf">Resume</a>
+<a href="https://github.com/JeeshaanBakshi/MOSAIC">MOSAIC</a>      <a href="https://github.com/JeeshaanBakshi/ai-eval-tool">AI eval tool</a>   <a href="https://github.com/JeeshaanBakshi/rag-retrieval">RAG Retrieval</a></pre>
+    </td>
+  </tr>
+</table>
 
 <br>
-
-<a href="https://jeeshaanbakshi.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/jeeshaan-bakshi-01a8a2229/">LinkedIn</a> · <a href="https://jeeshaanbakshi.vercel.app/resume/jeeshaan-bakshi-resume.pdf">Resume</a> · <a href="https://github.com/JeeshaanBakshi/MOSAIC">MOSAIC</a> · <a href="https://github.com/JeeshaanBakshi/ai-eval-tool">AI eval tool</a> · <a href="https://github.com/JeeshaanBakshi/rag-retrieval">RAG Retrieval</a>
-
-<br><br>
 
 <h3><code>jeeshaan@github ~ $ ./contributions.sh</code></h3>
 <img src="./contrib-heatmap.svg" width="900" alt="Contribution graph" />
