@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 488" width="490" height="488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 530" width="490" height="530">
 <style>text{font:13px ui-monospace,Menlo,Consolas,monospace;white-space:pre}.k{fill:#58a6ff}.v{fill:#c9d1d9}.d{fill:#8b949e}.u{fill:#00b98a;font-weight:bold;font-size:15px}.s{fill:#f0f6fc;font-weight:bold}
 .l{opacity:0;animation:f .5s ease-out forwards}@keyframes f{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}</style>
-<rect width="490" height="488" rx="10" fill="#0d1117" stroke="#30363d"/>
+<rect width="490" height="530" rx="10" fill="#0d1117" stroke="#30363d"/>
 <rect width="490" height="30" rx="10" fill="#161b22"/><rect y="20" width="490" height="10" fill="#161b22"/>
 <circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
 <text x="245" y="19" text-anchor="middle" class="d" style="font-size:11px">$ whoami --verbose</text>

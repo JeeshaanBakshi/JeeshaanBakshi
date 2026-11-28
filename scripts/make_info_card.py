@@ -1,6 +1,7 @@
 """Neofetch-style info card -> info-card.svg."""
 ROWS = [('jeeshaan', '@github', 'title'), ('----------------------------------', '', 'rule'), ('Role', 'CS Co-op, University of Waterloo', ''), ('Class', '2030', ''), ('Looking', 'Summer 2027 internship', ''), ('', '', 'gap'), ('Languages', '', 'sec'), ('Python', 'data, ML, backend', ''), ('TypeScript', 'Next.js, React, Supabase', ''), ('Rust', 'Soroban smart contracts', ''), ('C++', 'Arduino, embedded', ''), ('SQL', 'PostgreSQL, row-level security', ''), ('', '', 'gap'), ('Building', '', 'sec'), ('MOSAIC', 'credit proof for small shops', ''), ('AI eval tool', 'catch LLM regressions', ''), ('CourseMate', 'study-group finder', ''), ('', '', 'gap'), ('Links', '', 'sec'), ('Web', 'jeeshaanbakshi.vercel.app', ''), ('LinkedIn', 'jeeshaan-bakshi', '')]
-W, H, LH = 490, 488, 22
+W, LH = 490, 22
+H = 62 + len(ROWS) * LH + 6
 out = []
 for i, (k, v, kind) in enumerate(ROWS):
     y, d = 62 + i * LH, round(0.3 + i * 0.1, 2)

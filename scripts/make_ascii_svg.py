@@ -11,21 +11,21 @@ k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
 mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, k), cv2.MORPH_OPEN, k)            # smooth ragged edges
 mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 6) > 0.5).astype(np.uint8)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-gray = cv2.GaussianBlur(gray, (0, 0), 1.0)
-CW, RH, FS = 3.5, 6.4, 6
-COLS = 112
+gray = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(3, 3)).apply(cv2.GaussianBlur(gray, (0, 0), 1.2))
+CW, RH, FS = 6.0, 10.5, 10
+COLS = 64
 ROWS = int(COLS * gray.shape[0] / gray.shape[1] * CW / RH)
 g = cv2.resize(gray, (COLS, ROWS), interpolation=cv2.INTER_AREA).astype(float) / 255
 m = cv2.resize(mask.astype(np.uint8) * 255, (COLS, ROWS), interpolation=cv2.INTER_AREA) > 120
 ed = cv2.resize(cv2.Canny(gray, 50, 130), (COLS, ROWS), interpolation=cv2.INTER_AREA) > 30
-lo, hi = np.percentile(g[m], [3, 97]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** 0.85
-RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"   # sparse -> dense
+lo, hi = np.percentile(g[m], [3, 97]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** 1.25
+RAMP = " .:-=+*#%@"   # sparse -> dense
 lines = []
 for r in range(ROWS):
     s = ""
     for c in range(COLS):
         if not m[r, c]: s += " "; continue
-        v = max(g[r, c], 0.06) + (0.10 if ed[r, c] else 0)
+        v = max(g[r, c], 0.06) + (0.22 if ed[r, c] else 0)
         s += RAMP[1 + int(min(v, 0.999) * (len(RAMP) - 1))]
     lines.append(s)
 W, H = int(COLS * CW) + 24, int(ROWS * RH) + 24
@@ -38,11 +38,11 @@ for i, s in enumerate(lines):
     x = round(12 + lead * CW, 1); y = round(12 + (i + 1) * RH - 1.2, 1)
     esc = t.replace("&", "&amp;").replace("<", "&lt;")
     d = round(0.2 + i * 0.04, 3)
-    cls = "r" + ("" if static else " a")
+    cls = "r" + ("" if static else " a") + (" h" if min(round(len(t)), 1) and False else "")
     body.append(f'<text class="{cls}" style="animation-delay:{d}s" x="{x}" y="{y}" textLength="{round(len(t)*CW,1)}" lengthAdjust="spacing">{esc}</text>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
-.r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00b98a;white-space:pre}}
+.r{{font:{FS}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#00a97f;white-space:pre}}
 .a{{animation:type .6s steps(28,end) both}}
 @keyframes type{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
 </style>

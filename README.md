@@ -4,7 +4,7 @@
 
 <table>
   <tr>
-    <td valign="top"><img src="./portrait-ascii.svg" width="410" alt="ASCII portrait" /></td>
+    <td valign="top"><img src="./portrait-ascii.svg" width="408" alt="ASCII portrait" /></td>
     <td valign="top"><img src="./info-card.svg" width="490" alt="About me" /></td>
   </tr>
 </table>
