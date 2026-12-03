@@ -63,7 +63,7 @@ def head(title):
 INFO = [
     ("head", "jeeshaan@bakshi"),
     ("row", ("Role", "CS Co-op, University of Waterloo")),
-    ("row", ("Class", "2030")),
+    ("row", ("Class", "2031")),
     ("row", ("Location", "Waterloo, ON, Canada")),
     ("row", ("Looking", "Summer 2027 internship")),
     ("row", ("Prev", "Data Science Intern, Savvy Data Cloud")),

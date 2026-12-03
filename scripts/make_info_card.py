@@ -3,7 +3,7 @@ ROWS = [
  ("jeeshaan", "@github", "title"),
  ("-" * 34, "", "rule"),
  ("Role", "CS Co-op, University of Waterloo", ""),
- ("Class", "2030", ""),
+ ("Class", "2031", ""),
  ("Looking", "Summer 2027 internship", ""),
  ("Prev", "Data Science Intern, Savvy Data Cloud", ""),
  ("", "", "gap"),
