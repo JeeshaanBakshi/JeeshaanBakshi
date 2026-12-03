@@ -16,9 +16,6 @@
 
 <br>
 
-<h3><code>jeeshaan@github ~ $ ./contributions.sh</code></h3>
-<a href="https://github.com/JeeshaanBakshi?tab=overview&from=2026-01-01&to=2026-12-31"><img src="./contrib-graph.svg" width="900" alt="Jeeshaan's GitHub contribution graph" /></a>
-
 </div>
 <br>
 
