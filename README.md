@@ -17,7 +17,7 @@
 <br>
 
 <h3><code>jeeshaan@github ~ $ ./contributions.sh</code></h3>
-<img src="./contrib-heatmap.svg" width="900" alt="Contribution graph" />
+<a href="https://github.com/JeeshaanBakshi"><img src="./contrib-graph.svg" width="900" alt="Jeeshaan's GitHub contribution graph" /></a>
 
 </div>
 <br>
